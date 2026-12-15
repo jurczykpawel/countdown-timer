@@ -318,9 +318,10 @@ class Preview(Endpoint):
         self.assertEqual([], list((self.s.runtime / "apikeys").glob("*.count")))
 
     def test_preview_normalized_values(self):
-        first = self.s.request("preview-large", {"preset": "dark-boxes", "evergreen": "2h",
+        s, _ = self.preview_with_clock()
+        first = s.request("preview-large", {"preset": "dark-boxes", "evergreen": "2h",
             "_preview": 1, "width": 9999, "height": 9999, "duration": 9999})
-        second = self.s.request("preview-normalized", {"preset": "dark-boxes", "relative": "2h",
+        second = s.request("preview-normalized", {"preset": "dark-boxes", "relative": "2h",
             "key": "__preview__", "width": 480, "height": 200, "seconds": 5})
         self.gif(first)
         self.gif(second)
