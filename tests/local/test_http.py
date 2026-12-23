@@ -53,6 +53,7 @@ class Compatible(Endpoint):
         self.assertEqual(200, status)
         self.assertIn("text/html", headers["content-type"])
         self.assertIn(b"<html", body.lower())
+        self.assertIn(b'<link rel="icon" href="data:image/svg+xml,', body)
 
     def test_auth(self):
         for key in ("", "test-unknown", "test-disabled"):
