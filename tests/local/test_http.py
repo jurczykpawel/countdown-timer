@@ -24,7 +24,10 @@ class Endpoint(unittest.TestCase):
     def get(self, params=None, suffix="", headers=None):
         query = {"preset": "dark-boxes", "evergreen": "2h", "seconds": 3, "key": "test-main"}
         query.update(params or {})
-        return self.s.request(self._testMethodName + suffix, query, headers)
+        started = int(time.time())
+        response = self.s.request(self._testMethodName + suffix, query, headers)
+        self.window = (started, int(time.time()), int(query["seconds"]), response[1].get("x-cache"))
+        return response
 
     def gif(self, response):
         status, headers, body = response
@@ -38,11 +41,15 @@ class Endpoint(unittest.TestCase):
         self.assertEqual(hashlib.sha256(expected.tobytes()).hexdigest(), hashlib.sha256(actual.tobytes()).hexdigest())
 
     def expected_deadline(self, deadline, tz="UTC"):
+        """First frames the last get() may show: one per server second it could have rendered in."""
+        first, last, seconds, cache = self.window
+        if cache == "HIT":  # rendered earlier in the same time bucket
+            first -= first % seconds
+        stamp = dt.datetime.fromtimestamp(deadline, dt.timezone.utc).isoformat()
         pictures = []
-        for shift in (0, 1, 2):
-            stamp = dt.datetime.fromtimestamp(deadline + shift, dt.timezone.utc).isoformat()
-            decoded, _ = self.s.render(f"reference-{tz.replace('/', '-')}-{shift}",
-                {"preset": "dark-boxes", "time": stamp, "tz": tz, "seconds": 1})
+        for now in range(first, last + 1):
+            decoded, _ = self.s.render(f"reference-{tz.replace('/', '-')}-{now}",
+                {"preset": "dark-boxes", "time": stamp, "tz": tz, "seconds": 1, "now": now})
             pictures.append(hashlib.sha256(decoded[0][0].tobytes()).hexdigest())
         return pictures
 
