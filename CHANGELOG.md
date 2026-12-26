@@ -23,7 +23,7 @@
 - Configurable separators (`:`, `-`, or none) between DD:HH:MM:SS groups
 - 3 bundled fonts: BebasNeue, Inter Bold, Montserrat Bold
 - Auto-layout with binary search for optimal font size
-- Absolute timers (`?time=2030-12-25T00:00:00Z`)
+- Absolute timers (`?time=2026-12-25T00:00:00`)
 - Evergreen timers (`?evergreen=2h`) with 10-30s bucketing
 - UID-based persistent evergreen (`?uid=xxx` - deadline saved on first request)
 - Background images (local or URL) with cover/contain/stretch
