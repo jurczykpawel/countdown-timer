@@ -93,14 +93,16 @@ before use; adapt equivalent route restrictions for nginx or Apache.
 
 ### Generate a timer
 
+Replace the sample date with a future UTC timestamp, e.g. `2030-12-25T00:00:00Z`. Past targets display zeros.
+
 ```
-https://your-domain/?preset=dark-boxes&time=2026-12-25T00:00:00&key=YOUR_KEY
+https://your-domain/?preset=dark-boxes&time=2030-12-25T00:00:00Z&key=YOUR_KEY
 ```
 
 ### Embed in email
 
 ```html
-<img src="https://your-domain/?preset=dark-boxes&time=2026-12-25T00:00:00&key=YOUR_KEY" alt="Countdown">
+<img src="https://your-domain/?preset=dark-boxes&time=2030-12-25T00:00:00Z&key=YOUR_KEY" alt="Countdown">
 ```
 
 ## Presets
@@ -119,7 +121,7 @@ https://your-domain/?preset=dark-boxes&time=2026-12-25T00:00:00&key=YOUR_KEY
 |-----------|-------------|---------|
 | `key` | API key (required) | - |
 | `preset` | Named preset | - |
-| `time` | Absolute target datetime (e.g. `2026-12-25T00:00:00`) | now |
+| `time` | Absolute target datetime (e.g. `2030-12-25T00:00:00Z`) | now |
 | `evergreen` | Relative duration (e.g. `2h`, `1d 2h 30m`) | - |
 | `uid` | Persistent evergreen recipient ID, at most 1024 bytes | - |
 | `uidCampaign` | Evergreen UID campaign namespace, at most 128 bytes; omitted or empty = default | - |
@@ -455,7 +457,7 @@ Record delivery results and recipients privately. See
 
 ### Throughput expectations
 
-Per-IP rate limit defaults to **30 req/min** (`RateLimiter` in `index.php`). This caps single-IP origin throughput at 0.5 RPS — by design, to absorb generic abuse without queuing PHP-FPM.
+The origin allows up to **30 requests per IP** per fixed one-minute window. Requests can arrive in a burst.
 
 Origin requests pass the IP limiter before the filesystem cache lookup, so
 **429 can occur on a cache HIT**. A CDN HIT can avoid an origin request, but

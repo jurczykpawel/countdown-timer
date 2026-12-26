@@ -27,15 +27,17 @@ fonts/               # Three bundled TTFs and their OFL license texts
 
 ## Usage
 
+Replace the sample date with a future UTC timestamp, e.g. `2030-12-25T00:00:00Z`. Past targets display zeros.
+
 ```
 # Absolute timer
-https://timer.example.com/?preset=dark-boxes&time=2026-12-25T00:00:00&key=YOUR_KEY
+https://timer.example.com/?preset=dark-boxes&time=2030-12-25T00:00:00Z&key=YOUR_KEY
 
 # Evergreen timer
 https://timer.example.com/?preset=gradient-cards&evergreen=2h&key=YOUR_KEY
 
 # Custom params
-https://timer.example.com/?time=2026-12-25&width=480&height=100&boxColor=1a1a2e&fontColor=fff&font=Montserrat-Bold&boxStyle=rounded&key=YOUR_KEY
+https://timer.example.com/?time=2030-12-25T00:00:00Z&width=480&height=100&boxColor=1a1a2e&fontColor=fff&font=Montserrat-Bold&boxStyle=rounded&key=YOUR_KEY
 ```
 
 ## Presets
